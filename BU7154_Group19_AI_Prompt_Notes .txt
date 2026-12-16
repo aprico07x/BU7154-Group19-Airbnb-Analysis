@@ -1,0 +1,96 @@
+﻿BU7154 | Group 19
+Airbnb in San Diego and Barcelona
+AI prompts for the two city notebooks
+
+
+Getting the data ready
+
+1. [San Diego, cells 1–3]
+Can you adapt the Dublin example to San Diego? Load the detailed listings and reviews in pandas. Check whether each listing ID is unique and show me how many distinct review IDs we have.
+
+2. [Barcelona, cells 1–4]
+Could you do Barcelona in the same format? Keep the prices in euros here. Check the missing values again, especially host_since. Can we get years as a host from another column?
+
+3. [Cells 5–6]
+What if I just took the first 5,000 listings? Compare their average review count with the rest of the file. If we're under 50,000, keep everything and save the row counts.
+
+4. [Cell 7]
+Both cities average about 74 reviews per listing. How different are the distributions? Give zero its own bar. I'd also like to see the percentage with no reviews by room type.
+
+
+Working with the reviews
+
+5. [Cells 8 and 10]
+Before we use VADER, how much of the review text is actually in English in each city? Count empty comments separately. Use 0.05 as the cut-off for a positive compound score. Leave the sentiment measure blank if a listing has no English comments.
+
+6. [Cell 8b]
+Only 54.6% of the Barcelona review rows are in English, compared with 96.2% in San Diego. How much could that affect the results? Let's start with a random sample of 2,000 non-empty comments marked as non-English per city. Use our group seed and translate locally with M2M100. Show what gets skipped.
+
+7. [Cells 3 and 9]
+Why do we have more rows than unique review IDs? Check whether the same review appears on several listings belonging to one host. Keep each listing and review ID pair, then group by listing. Use a left join so we keep the ones with no reviews. Do the counts match number_of_reviews for every listing?
+
+8. [Cells 10–11]
+What would we lose if we dropped listings without a price? Compare median availability and reviews in the last 12 months for the two groups. For Model A, use the city median when calculating log price and flag the missing prices. Leave the original column as it is.
+
+9. [Cells 10 and 12]
+Can you plot median reviews for Superhosts and other hosts before we adjust for anything? Do the same for price, host experience and number of amenities. For amenities, count the items in the list.
+
+
+Checking the descriptions and host profiles
+
+10. [Cells 13–14]
+Does Airbnb's standard notice count towards our description length? Flag listings where that's the only text and exclude the notice from the word count. How common is that in each city?
+
+11. [Cells 13 and 13b]
+Does ‘charming’ describe the flat or the street? I want to check what our promotional word list is picking up. Pull 20 examples per city using seed 19. For the model, use matches per 100 words of English description.
+
+12. [Cell 14]
+Maybe hosts with a bio have just been on Airbnb longer. Split the listings into three groups by how long the host has been on Airbnb. Within each group, compare average log(1 + reviews) for hosts with and without a bio. Check mentions of the host's first name separately.
+
+13. [Barcelona, cells 14 and 17]
+Am I reading the Barcelona chart correctly? The gap for verified hosts is negative, but 15,150 of the 15,232 listings in that comparison have verified hosts. Show me the estimate from A+ and its 95% confidence interval.
+
+14. [Cells 13, 15 and 17]
+Aren't we counting price twice here? Check the correlation and VIFs for log price and price relative to the neighbourhood median. Try swapping them in A+ without changing the sample.
+
+
+Modelling the number of reviews
+
+15. [Cells 15–16]
+Can you fit Poisson and negative binomial (NB2) to the same listings in statsmodels? Use number_of_reviews as the outcome and cluster the standard errors by host. Check convergence and compare AIC and BIC. How close does each model get to the actual percentage of listings with zero reviews?
+
+16. [Cells 13 and 17]
+Does description length still matter once we account for how it's written? Include log word count, LIX and the two wording scores separately in A+.
+
+17. [Cells 16 and 17b]
+For the report, can you show what ten more amenities mean in percentage terms? One standard deviation is hard to explain to a host. Show the Superhost comparison too. Keep the estimates with and without price controls separate.
+
+18. [Cell 17b]
+What if a listing is expensive simply because it sleeps eight people? Compare the price with the median for the same neighbourhood, room type and capacity band. If there are fewer than 20 prices, drop the neighbourhood restriction first, then capacity if needed. What difference in expected reviews goes with a 10% higher relative price?
+
+19. [Cell 17c]
+Why is the price estimate positive in Barcelona? A flat with a 28-night minimum could be occupied for a month and only get one review. Try adding minimum-stay bands. First rerun the original price model on exactly the listings with a known minimum stay so we can see if changing the sample explains it.
+
+20. [Cells 9 and 17c]
+Can we rerun the Superhost and amenities comparisons using just one year of reviews? Use 18 September 2025 to 17 September 2026 inclusive for both cities, even though the San Diego snapshot is a few days later.
+
+
+Checking the results
+
+21. [Cell 18]
+A host could have joined Airbnb years before listing this flat. How much does the host experience estimate change when we add the time between the first and last review? Run Model B both ways on the same reviewed listings.
+
+22. [Cells 8b and 18b]
+Can you add the usable translations to the sentiment scores for listings already in Model B? Keep the scaling the same. How many translated comments make it into the model, and does the estimate for the share of positive reviews move much?
+
+23. [Cell 19]
+One more check on guest capacity. Try OLS on log(1 + reviews) using the same listings and host clusters as Model A. How do the sign and p-value compare with NB2?
+
+24. [Cell 20]
+Could we split this into two questions? Are Superhosts more likely to have at least one review? Among listings with reviews, do they have more? Use logit for the first part and zero-truncated NB2 for the second. Keep the odds ratios and count ratios in separate columns.
+
+25. [Final two code cells in both notebooks]
+The Superhost estimate looks bigger in San Diego. Is the difference between cities statistically significant? Test the eight Model A predictors with city interactions and apply Holm's correction. Keep the three comparisons from the separate city models in their own table.
+
+
+
