@@ -1,0 +1,54 @@
+BU7154 | Group 19
+Airbnb in San Diego and Barcelona
+AI prompt notes for the extended analysis notebook
+
+
+Comparing the two markets
+
+1. [Sections 2.1–2.2]
+Both cities average about 74 reviews per listing, yet the median in Barcelona is only 13. How concentrated are reviews in each city? Barcelona also has more listings but fewer hosts. Do hosts with large portfolios account for a disproportionate share of reviews as well as listings?
+
+2. [Section 2.3]
+How often do listings with a minimum stay of at least 28 nights belong to large hosts? I’d also like to see the proportion of listings with this restriction within each portfolio group. If it’s more common among medium-sized hosts, we may need to rethink our explanation.
+
+3. [Sections 2.3 and 2.7]
+If the same review ID appears under several listings, how can we tell which property the guest stayed in? Before dropping duplicates or assigning them to a listing at random, check how common this is in each city. How much do the annual averages for short-stay listings change if we leave out affected properties?
+
+
+Comparing hosts and guest feedback
+
+4. [Section 2.4]
+Hosts managing two to five properties may already have some experience while still having a strong incentive to earn good reviews. How do their hosting experience and communication scores compare with those of single-listing hosts and larger operators?
+
+5. [Section 2.4]
+Do the hosts who receive more reviews also receive more positive feedback? Compare the share of positive comments with overall ratings across portfolio groups. Can we tell whether guests are more likely to leave a review if we don’t know how many stays there were?
+
+6. [Section 2.5]
+The two-to-five group looks particularly active in Barcelona. Does that pattern hold when we compare reviews per listing over the same twelve months and account for differences in the properties? Show how this group compares with each of the other portfolio groups in both cities.
+
+
+Superhost status and amenities
+
+7. [Section 2.9]
+If two properties otherwise look similar, a Superhost badge might reassure a guest. How common is the badge in each city? Compare how often listings have no reviews and how many reviews they typically have once they’ve received at least one.
+
+8. [Section 2.10]
+I’d expect extra amenities to matter less once a property already covers the basics. Does adding ten amenities have the same association with review volume for a listing starting with 15 as for one starting with 35? Account for price and stay requirements and plot the estimates for both cities.
+
+
+Comparing prices
+
+9. [Sections 2.6 and 2.11–2.12]
+What counts as an expensive listing relative to similar properties nearby? Keep the original models for comparison. Using the same listings before and after adjusting for minimum stays, how much does the gap between the two cities’ price estimates change?
+
+
+Understanding the rating reversal
+
+10. [Section 2.7]
+How much weight should we give a five-star rating based on only a few reviews? Compare the percentage of listings with perfect scores among those with five or fewer reviews and those with more than 50. Does the same pattern appear in both cities?
+
+11. [Section 2.13]
+Am I reading the results correctly? Higher overall ratings initially go with more reviews, but the relationship turns negative once we include cleanliness and communication scores. What happens if we add the review text features separately and then include both sets of variables, keeping the sample fixed?
+
+12. [Section 2.14]
+Listings rated 4.90–4.99 have a median of 90 reviews in Barcelona and 87 in San Diego. At 5.00 the median falls to four in both cities. How sensitive is the negative coefficient to those perfect scores? Compare excluding these listings with keeping them and adding a separate indicator for a perfect rating.
